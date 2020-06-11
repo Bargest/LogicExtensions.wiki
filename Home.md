@@ -235,3 +235,14 @@ The following functions are just wrappers of the corresponding C# functions. You
         value - value to get absolute
     Returns:
         absolute value
+
+## Object APIs
+
+### Object.keys
+    Syntax:
+        Object.keys(object)
+    Gets all keys for object.
+    Parameters:
+        object - object to get keys
+    Returns:
+        array of object keys
