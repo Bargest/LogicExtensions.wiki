@@ -76,3 +76,28 @@ The function will return null unless the PIO being emulated has a non-zero value
     timeoutId: int - timeout id, returned by setTimeout
 
 ## Math APIs
+
+The following functions are just wrappers of the corresponding C# functions. You can refer to the C# documentation for handling of edge cases.
+
+### Math.sin
+    a: angle in radians
+
+### Math.cos
+    a: angle in radians
+
+### Math.tan
+    a: angle in radians
+
+### Math.asin
+
+### Math.acos
+
+### Math.atan
+
+### Math.pow
+
+### Math.log
+
+### Math.sqrt
+
+### Math.abs
