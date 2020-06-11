@@ -229,7 +229,7 @@ The following functions are just wrappers of the corresponding C# functions. You
 
 ### Math.abs
     Syntax:
-        Math.sin(value)
+        Math.abs(value)
     Get absolute value (change sign if negative).
     Parameters:
         value - value to get absolute
