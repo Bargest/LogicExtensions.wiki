@@ -148,6 +148,86 @@ The function will return null unless the PIO being emulated has a non-zero value
 
 ## Math APIs
 
+### Math.newton
+    Find a zero of a real valued function using the Newton-Raphson (or
+    secant or Halley’s) method. Mimicks scipy's implementation of
+    scipy.optimize.newton
+    Syntax:
+         Math.newton(func, x0, fprime=null, tol=1.48e-08, maxiter=50,
+         fprime2=null, x1, rtol=0.0, full_output=false)
+    Parameters:
+         func - function
+              The function whose zero is wanted. It must be a function of a
+              single variable
+         x0 - float
+              An initial estimate of the zero that should be somewhere near
+              the actual zero.
+         fprime - function, optional
+              The derivative of the function when available and convenient. If it
+              is null (default), then the secant method is used.
+         tol - float, optional
+              The allowable error of the zero value.
+         maxiter - int, optional
+              Maximum number of iterations.
+         fprime2 - function, optional
+              The second order derivative of the function when available and
+              convenient. If it is null (default), then the normal Newton-Raphson
+              or the secant method is used. If it is not null, then Halley's method
+              is used.
+         x1 - float, optional
+              Another estimate of the zero that should be somewhere near the
+              actual zero. Used if `fprime` is not provided.
+         rtol - float, optional
+              Tolerance (relative) for termination.
+         full_output - bool, optional
+              If `full_output` is false (default), the root is returned.
+              If true, the dictionary {{"root": root}, {"converged": true/false},
+              {"iter": numIter}} is returned.
+    Returns:
+        If full_output is false (default), then a root is returned (even if the
+        algorithm did not converge or ran into problems like a zero derivative
+        for newton's method). If full_output is true, a dictionary is returned
+        with fields
+            * root: the root found
+            * converged: whether the algorithm converged
+            * iter: the number of iterations the algorithm ran
+    Notes:
+        The convergence rate of the Newton-Raphson method is quadratic, the
+        Halley method is cubic, and the secant method is sub-quadratic. The
+        stopping criterion used is the step size and there is no guarantee that
+        a zero has been found. 
+    Examples:
+        function f(x) {
+            return Math.pow(x, 4)  -  x * x - 12;
+        }
+
+        function df(x) {
+            return 4 * Math.pow(x, 3) - 2 * x;
+        }
+
+        function df2(x) {
+            return 12 * x * x - 2;
+        }
+
+        print("start");
+
+        // secant method
+        print(Math.newton(f, -1));
+        // newton's method
+        print(Math.newton(f, -1, df));
+        print(Math.newton(f, -1, df, 0.01));
+        print(Math.newton(f, -1, df, 0.01, 5));
+        // Halley's method
+        print(Math.newton(f, -1, df, 0.01, 5, df2));
+        // Setting the derivative and second derivative to 0 while using other
+        // optional arguments
+        print(Math.newton(f, -1, null, 0.1, 10, null, -3));
+        print(Math.newton(f, -1, null, 0.1, 10, null, -3, 0.001));
+        // full_output = true
+        print(Math.newton(f, -1, null, 0.0000001, 20, null, -3, 0, true));
+        print(Math.newton(f, -1, df, 0.0000001, 20, null, -3, 0, true));
+        print(Math.newton(f, -1, df, 0.0000001, 20, df2, -3, 0, true));
+
 The following functions are just wrappers of the corresponding C# functions. You can refer to the C# documentation for handling of edge cases.
 
 ### Math.sin
@@ -210,13 +290,22 @@ The following functions are just wrappers of the corresponding C# functions. You
 
 ### Math.log
     Syntax:
-        Math.log(value, newBase)
-    Get logarifm.
+        Math.log(value, newBase=e)
+    Get logarithm.
     Parameters:
-        value - value to apply logarifm
-        newBase - logarifm base
+        value - value to apply logarithm
+        newBase - logarithm base, optional, defaults to e
     Returns:
         log
+
+### Math.exp
+    Syntax:
+        Math.exp(value)
+    Get exponential.
+    Parameters:
+        value - value to apply exponential
+    Returns:
+        exponential
 
 ### Math.sqrt
     Syntax:
@@ -232,9 +321,36 @@ The following functions are just wrappers of the corresponding C# functions. You
         Math.abs(value)
     Get absolute value (change sign if negative).
     Parameters:
-        value - value to get absolute
+        value - value to get absolute value
     Returns:
         absolute value
+
+### Math.floor
+    Syntax:
+        Math.floor(value)
+    Get floor (greatest integer smaller or equal to)
+    Parameters:
+        value - value to get floor
+    Returns:
+        floor
+
+### Math.ceil
+    Syntax:
+        Math.ceil(value)
+    Get ceil (smallest integer greater or equal to)
+    Parameters:
+        value - value to get ceil
+    Returns:
+        ceil
+
+### Math.round
+    Syntax:
+        Math.round(value)
+    Get nearest integer (rounds midway points to even integers)
+    Parameters:
+        value - value to get nearest integer
+    Returns:
+        nearest integer
 
 ## Object APIs
 
