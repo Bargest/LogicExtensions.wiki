@@ -3,6 +3,51 @@ Welcome to the LogicExtensions wiki!
 * [List of APIs](#list-of-apis)
 * [API description](#api-description)
 
+# List of APIs
+
+
+* [List of General Purpose APIs](#list-of-general-purpose-apis)
+* [List of Math APIs](#list-of-math-apis)
+* [List of Object APIs](#list-of-object-apis)
+
+## List of General Purpose APIs
+
+[print](#print)
+[typeof](#typeof)
+[int](#int)
+[float](#float)
+[str](#str)
+[cli](#cli)
+[sti](#sti)
+[asleep](#asleep)
+[irqv](#irqv)
+[irq](#irq)
+[readSensor](#readSensor)
+[in](#in)
+[clearTimeout](#clearTimeout)
+
+## List of Math APIs
+
+[Math.newton](#mathnewton)
+[Math.sin](#mathsin)
+[Math.cos](#mathcos)
+[Math.tan](#mathtan)
+[Math.asin](#mathasin)
+[Math.acos](#mathacos)
+[Math.atan](#mathatan)
+[Math.pow](#mathpow)
+[Math.log](#mathlog)
+[Math.exp](#mathexp)
+[Math.sqrt](#mathsqrt)
+[Math.abs](#mathabs)
+[Math.floor](#mathfloor)
+[Math.ceil](#mathceil)
+[Math.round](#mathround)
+
+## List of Object APIs
+
+[Object.keys](#objectkeys)
+
 # API description
 
 * [General Purpose APIs](#general-purpose-apis)
@@ -369,48 +414,3 @@ The following functions are just wrappers of the corresponding C# functions. You
         object - object to get keys
     Returns:
         array of object keys
-
-# List of APIs
-
-
-* [List of General Purpose APIs](#list-of-general-purpose-apis)
-* [List of Math APIs](#list-of-math-apis)
-* [List of Object APIs](#list-of-object-apis)
-
-## List of General Purpose APIs
-
-[print](#print)
-[typeof](#typeof)
-[int](#int)
-[float](#float)
-[str](#str)
-[cli](#cli)
-[sti](#sti)
-[asleep](#asleep)
-[irqv](#irqv)
-[irq](#irq)
-[readSensor](#readSensor)
-[in](#in)
-[clearTimeout](#clearTimeout)
-
-## List of Math APIs
-
-[Math.newton](#mathnewton)
-[Math.sin](#mathsin)
-[Math.cos](#mathcos)
-[Math.tan](#mathtan)
-[Math.asin](#mathasin)
-[Math.acos](#mathacos)
-[Math.atan](#mathatan)
-[Math.pow](#mathpow)
-[Math.log](#mathlog)
-[Math.exp](#mathexp)
-[Math.sqrt](#mathsqrt)
-[Math.abs](#mathabs)
-[Math.floor](#mathfloor)
-[Math.ceil](#mathceil)
-[Math.round](#mathround)
-
-## List of Object APIs
-
-[Object.keys](#objectkeys)
